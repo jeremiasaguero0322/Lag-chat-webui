@@ -15,7 +15,7 @@
 <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/pulls"><img alt="GitHub pull requests" src="https://img.shields.io/github/issues-pr/thomas-yanxin/LangChain-ChatGLM-Webui?color=orange" /></a>
 </p>
 <p align="center">  
-   <a href="https://www.bilibili.com/video/BV1No4y1b7eu/"><strong>视频教程</strong></a> | <a href="https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM"><strong>在线体验</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/update_history.md"><strong>更新日志</strong></a> 
+   <a href="https://www.bilibili.com/video/BV1So4y1L7Hb/?share_source=copy_web&vd_source=8162f92b2a1a94035ca9e4e0f6e1860a"><strong>视频链接</strong></a> | <a href="https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM"><strong>在线体验</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/deploy.md"><strong>部署文档</strong></a>| <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/update_history.md"><strong>更新日志</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/qa.md"><strong>常见问题</strong></a> 
 
 </p>
 
@@ -38,34 +38,7 @@
 提供ModelScope版本和HuggingFace版本.  
 **需要Python>=3.8.1**  
 
-### 使用步骤
-
-1. git clone本项目: `git clone https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui.git`
-2. 进入本项目目录：`cd LangChain-ChatGLM-Webui`
-3. 安装依赖包：`pip3 install -r requirements.txt`
-4. 执行app.py：`python3 app.py`
-
 详细部署教程可参考: [部署文档](./docs/deploy.md) | [视频教程](https://www.bilibili.com/video/BV1No4y1b7eu/)
-
-### Docker 基础环境
-
-1. 运行镜像：`docker run -it --rm --runtime=nvidia --gpus all --network host registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:latest`
-2. git clone项目: `git clone https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui.git`
-3. 进入本项目目录：`cd LangChain-ChatGLM-Webui`
-4. 安装依赖包：`pip3 install -r requirements.txt`
-5. 执行app.py：`python3 app.py`
-
-### Docker 运行
-1. 运行镜像：`docker run -d --name langchain-ChatGLM-webui --runtime=nvidia --gpus all --network host registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:latest`
-2. 访问服务：`http://ip:7861`
-3. 运行环境，镜像大小约14G。
-4. nvidia-runtime 请参考: [container-toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)
-5. 本地模型放置目录：  
-`BELLE-LLaMA-Local:/pretrainmodel/belle`  
-`Vicuna-Local:/pretrainmodel/vicuna`  
-`ChatGLM-Local:/pretrainmodel/chatglm`
-6. 挂载cache目录，容器重启或更新无需重新下载相关模型。  
-`-v langchain-ChatGLM-webui-cache:/root/.cache/` 
 
 ### 支持模型
 
@@ -98,7 +71,8 @@
 1. [langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM)提供的基础框架
 2. [魔搭ModelScope](https://modelscope.cn/home)提供展示空间
 3. [OpenI启智社区](https://openi.pcl.ac.cn/)提供调试算力
-4. [@online2311](https://github.com/online2311)进行[多卡测试](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues/4)、[增加外部访问支持、增加ChatGLM-6b-local 本地模型读取路径、修复text2vec 无法加载的错误、增加 Dockerfile、增加Docker 使用说明](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/pull/6)
+4. [langchain-serve](https://github.com/jina-ai/langchain-serve)提供十分简易的Serving方式
+5. [@online2311](https://github.com/online2311)进行[多卡测试](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues/4)、[增加外部访问支持、增加ChatGLM-6b-local 本地模型读取路径、修复text2vec 无法加载的错误、增加 Dockerfile、增加Docker 使用说明](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/pull/6)
 
 ## Star History
 
