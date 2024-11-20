@@ -1,8 +1,8 @@
 [tool.poetry]
 name = "langchain-chatglm-webui"
 version = "0.1.0"
-description = "基于LangChain和ChatGLM-6B等系列LLM的针对本地知识库的自动问答"
-authors = ["thomas-yanxin <yx20001210@163.com>"]
+description = "Automatic question answering over a local knowledge base, based on LangChain and a series of LLMs such as ChatGLM-6B"
+authors = ["thomas-yanxin"]
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui"

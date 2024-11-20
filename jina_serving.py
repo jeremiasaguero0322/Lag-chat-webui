@@ -83,38 +83,38 @@ class KnowledgeBasedChatLLM:
         loaded_files = []
         if isinstance(filepath, str):
             if not os.path.exists(filepath):
-                return "路径不存在"
+                return "Path does not exist"
             elif os.path.isfile(filepath):
                 file = os.path.split(filepath)[-1]
                 try:
                     docs = self.load_file(filepath)
-                    print(f"{file} 已成功加载")
+                    print(f"{file} loaded successfully")
                     loaded_files.append(filepath)
                 except Exception as e:
                     print(e)
-                    print(f"{file} 未能成功加载")
-                    return f"{file} 未能成功加载"
+                    print(f"{file} failed to load")
+                    return f"{file} failed to load"
             elif os.path.isdir(filepath):
                 docs = []
                 for file in os.listdir(filepath):
                     fullfilepath = os.path.join(filepath, file)
                     try:
                         docs += self.load_file(fullfilepath)
-                        print(f"{file} 已成功加载")
+                        print(f"{file} loaded successfully")
                         loaded_files.append(fullfilepath)
                     except Exception as e:
                         print(e)
-                        print(f"{file} 未能成功加载")
+                        print(f"{file} failed to load")
         else:
             docs = []
             for file in filepath:
                 try:
                     docs += self.load_file(file)
-                    print(f"{file} 已成功加载")
+                    print(f"{file} loaded successfully")
                     loaded_files.append(file)
                 except Exception as e:
                     print(e)
-                    print(f"{file} 未能成功加载")
+                    print(f"{file} failed to load")
         if len(docs) > 0:
             if VECTOR_STORE_PATH and os.path.isdir(VECTOR_STORE_PATH):
                 vector_store = Qdrant.from_documents(
@@ -131,10 +131,10 @@ class KnowledgeBasedChatLLM:
                     path=VECTOR_STORE_PATH,
                     collection_name=COLLECTION_NAME,
                 )
-            return "文件均未成功加载，请检查依赖包或文件路径。", loaded_files
+            return "None of the files loaded successfully. Please check the dependencies or the file path.", loaded_files
         else:
-            print("文件均未成功加载，请检查依赖包或文件路径。")
-            return "文件均未成功加载，请检查依赖包或文件路径。", loaded_files
+            print("None of the files loaded successfully. Please check the dependencies or the file path.")
+            return "None of the files loaded successfully. Please check the dependencies or the file path.", loaded_files
 
     def get_knowledge_based_answer(self,
                                    query,
@@ -149,21 +149,21 @@ class KnowledgeBasedChatLLM:
         self.history_len = history_len
         self.top_k = top_k
         if web_content:
-            prompt_template = f"""基于以下已知信息，简洁和专业的来回答用户的问题。
-                                如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"，不允许在答案中添加编造成分，答案请使用中文。
-                                已知网络检索内容：{web_content}""" + """
-                                已知内容:
+            prompt_template = f"""Based on the following known information, answer the user's question concisely and professionally.
+                                If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
+                                Known web search content: {web_content}""" + """
+                                Known content:
                                 {context}
-                                问题:
+                                Question:
                                 {question}"""
         else:
-            prompt_template = """基于以下已知信息，请简洁并专业地回答用户的问题。
-                如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"。不允许在答案中添加编造成分。另外，答案请使用中文。
+            prompt_template = """Based on the following known information, answer the user's question concisely and professionally.
+                If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
 
-                已知内容:
+                Known content:
                 {context}
 
-                问题:
+                Question:
                 {question}"""
         prompt = PromptTemplate(template=prompt_template,
                                 input_variables=["context", "question"])
@@ -207,11 +207,11 @@ knowladge_based_chat_llm = KnowledgeBasedChatLLM()
 def init_model():
     try:
         knowladge_based_chat_llm.init_model_config()
-        knowladge_based_chat_llm.llm._call("你好")
-        return """初始模型已成功加载"""
+        knowladge_based_chat_llm.llm._call("Hello")
+        return """The initial model has been loaded successfully"""
     except Exception as e:
 
-        return """模型未成功加载，请检查后重新尝试"""
+        return """The model failed to load. Please check and try again."""
 
 
 @serving
@@ -220,9 +220,9 @@ def reinit_model(large_language_model: str, embedding_model: str):
         knowladge_based_chat_llm.init_model_config(
             large_language_model=large_language_model,
             embedding_model=embedding_model)
-        model_status = """模型已成功重新加载"""
+        model_status = """The model has been reloaded successfully"""
     except Exception as e:
-        model_status = """模型未成功加载，请检查后重新尝试"""
+        model_status = """The model failed to load. Please check and try again."""
     return model_status
 
 
@@ -264,7 +264,7 @@ if __name__ == "__main__":
 
     vector_store(file_path='./README.md')
 
-    predict('chatglm-6b的局限性在哪里？',
+    predict('What are the limitations of chatglm-6b?',
             use_web=False,
             top_k=6,
             history_len=3,

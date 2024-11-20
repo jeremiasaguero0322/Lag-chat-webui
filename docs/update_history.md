@@ -1,147 +1,147 @@
-# 更新日志
+# Changelog
 
 ## May 20 2023
 
-1. vsctor store 本地存储
+1. Local storage of the vector store
 
 ## May 19 2023
 
-1. 提供PaddlePaddle版本和AIStudio环境
+1. Provided a PaddlePaddle version and AIStudio environment
 
 ## Apr 28 2023
 
-1. 增加推荐Embedding Model
-2. 修复modelscope引用chatglm_llm错误问题
-3. 修复相关注释问题
-4. 更新微信群二维码
-5. 完善FAQ和部署文档
-6. 增加Vicuna-13B-1.1模型
-7. 更改向量存储为Qdrant（尝试）
+1. Added recommended Embedding Models
+2. Fixed the issue where modelscope referenced chatglm_llm incorrectly
+3. Fixed related comment issues
+4. Updated the WeChat group QR code
+5. Improved the FAQ and deployment documentation
+6. Added the Vicuna-13B-1.1 model
+7. Changed the vector store to Qdrant (experimental)
 
 ## Apr 27 2023
 
-1. 优化Jina Serving API，支持批量文件
+1. Optimized the Jina Serving API to support batch files
 
 ## Apr 26 2023
 
-1. 增加Jina Serving API调用
-2. 完善Readme描述
-3. 修复切换模型时可能的潜在问题
-4. 修复Jina Serving的Crul命令
-5. 增加model cache目录@[AliscaCL](https://github.com/AliscaCL)
-6. 更新Docker镜像地址@[online2311](https://github.com/online2311)
-7. gradio发布时增加多项参数@[godlockin](https://github.com/godlockin)
-8. 修复安装依赖冲突@[online2311](https://github.com/online2311)
+1. Added Jina Serving API calls
+2. Improved the README description
+3. Fixed potential issues when switching models
+4. Fixed the curl command for Jina Serving
+5. Added a model cache directory @[AliscaCL](https://github.com/AliscaCL)
+6. Updated the Docker image address @[online2311](https://github.com/online2311)
+7. Added multiple parameters when launching gradio @[godlockin](https://github.com/godlockin)
+8. Fixed dependency conflicts during installation @[online2311](https://github.com/online2311)
 
 ## Apr 25 2023
 
-1. 上传项目镜像至阿里云：`registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:latest`
-2. 优化Docker部署说明
-3. 提供单独的config.py配置文件
-4. Dockerfile增加aria2c unzip
-5. 优化Dockerfile
-6. config.py 增加本地Models参数
-7. 构建基础镜像: `registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:Base`  
+1. Uploaded the project image to Alibaba Cloud: `registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:latest`
+2. Improved the Docker deployment instructions
+3. Provided a separate config.py configuration file
+4. Added aria2c unzip to the Dockerfile
+5. Optimized the Dockerfile
+6. Added local Models parameters to config.py
+7. Built a base image: `registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:Base`  
 
-上述由[@online2311](https://github.com/online2311)贡献
+The above was contributed by [@online2311](https://github.com/online2311)
 
 ## Apr 24 2023
 
-1. 提供群聊沟通
-2. 更新Dockerfile及requirements.txt
+1. Provided group chat communication
+2. Updated the Dockerfile and requirements.txt
 
 ## Apr 22 2023
 
-1. 优化模型加载机制
-2. 修复对不同系列模型推理的bug
-3. 修改参数不参与重新加载模型
-4. 增加对Belle系列模型的支持
-5. 优化UI设计
-6. 完善Readme描述
+1. Optimized the model loading mechanism
+2. Fixed inference bugs for different series of models
+3. Changed parameters to not trigger model reloading
+4. Added support for the Belle series of models
+5. Optimized the UI design
+6. Improved the README description
 
 ## Apr 21 2023
 
-1. 提供对`Vicuna`模型的支持
-2. ModelScope版本支持Web Search
-3. 在[HuggingFace](https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM)和[ModelScope](https://www.modelscope.cn/studios/AI-ModelScope/LangChain-ChatLLM/summary)的APP上支持了由Jina.ai提供的`ViT-B-32::laion2b-s34b-b79k` Embedding Inference
+1. Provided support for the `Vicuna` model
+2. The ModelScope version supports Web Search
+3. Added support for `ViT-B-32::laion2b-s34b-b79k` Embedding Inference provided by Jina.ai on the [HuggingFace](https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM) and [ModelScope](https://www.modelscope.cn/studios/AI-ModelScope/LangChain-ChatLLM/summary) apps
 
 ## Apr 20 2023
 
-1. 优化对`.pdf`的支持
-2. 优化UI设计
-3. 修改对于Docker镜像的描述
-4. 提供HuggingFace的在线体验
-5. 完善Readme描述
+1. Optimized support for `.pdf`
+2. Optimized the UI design
+3. Updated the description of the Docker image
+4. Provided an online demo on HuggingFace
+5. Improved the README description
 
 ## Apr 19 2023
 
-1. 提供视频部署教程
-2. 提供Docker部署及文字教程
-3. 支持多卡推理ChatGLM-6B
-4. 增加外部访问支持
-5. 增加ChatGLM-6b-local以及本地模型读取路径
-6. 修复text2vec无法加载的错误
+1. Provided a video deployment tutorial
+2. Provided Docker deployment and a text tutorial
+3. Supported multi-GPU inference for ChatGLM-6B
+4. Added external access support
+5. Added ChatGLM-6b-local and a local model loading path
+6. Fixed the error where text2vec could not be loaded
 
-上述2-6由社区[@online2311](https://github.com/online2311)贡献
+The above items 2-6 were contributed by the community member [@online2311](https://github.com/online2311)
 
 ## Apr 18 2023
 
-1. 更新ModelScope版本
-2. 完善Readme描述
+1. Updated the ModelScope version
+2. Improved the README description
 
 ## Apr 17 2023
 
-1. 提供部署文档
-2. 支持`.pdf`格式
-3. 更新Docker镜像地址
-4. 完善Readme描述
+1. Provided deployment documentation
+2. Supported the `.pdf` format
+3. Updated the Docker image address
+4. Improved the README description
 
 ## Apr 16 2023
 
-1. 提供模型下载链接
-2. 完善Prompt设计
-3. 修复上下文的bug
-4. 支持更多的LLM和Embedding Model
-5. 同步更新ModelScope版本
-6. 完善Readme描述
+1. Provided model download links
+2. Improved the Prompt design
+3. Fixed the context bug
+4. Supported more LLMs and Embedding Models
+5. Synchronously updated the ModelScope version
+6. Improved the README description
 
 ## Apr 15 2023
 
-1. 完善Readme描述
+1. Improved the README description
 
 ## Apr 14 2023
 
-1. 提供离线的`nltk_data`依赖文件, 用户无需再次下载
-2. 支持上下文
-3. 增加支持的Embedding Model
-4. 增加参数`history_len`、`temperature`、`top_p`
-5. 同步更新ModelScope版本
-6. 完善Readme描述
+1. Provided an offline `nltk_data` dependency file, so users no longer need to download it again
+2. Supported context
+3. Added supported Embedding Models
+4. Added the parameters `history_len`, `temperature`, and `top_p`
+5. Synchronously updated the ModelScope version
+6. Improved the README description
 
 ## Apr 13 2023
 
-1. 提供ModelScope版本，支持在线体验
-2. 使用langchain中的`RetrievalQA`替代之前选用的`ChatVectorDBChain`
-3. 提供选择参数`VECTOR_SEARCH_TOP_K`
-4. 删除提供的错误Docker地址
+1. Provided a ModelScope version that supports online demos
+2. Used `RetrievalQA` from langchain to replace the previously chosen `ChatVectorDBChain`
+3. Provided the selectable parameter `VECTOR_SEARCH_TOP_K`
+4. Removed the incorrect Docker address that was provided
 
 ## Apr 12 2023
 
-1. 增加对Embedding Model推理设备的定义
+1. Added the definition of the inference device for the Embedding Model
 
 ## Apr 11 2023
 
-1. 提供部署镜像
-2. 完善Readme描述
+1. Provided a deployment image
+2. Improved the README description
 
 ## Apr 10 2023
 
-1. 提供多种LLM和Embedding Model可选择
-2. 增加显存清理机制
-3. 完善Readme描述
+1. Provided multiple LLMs and Embedding Models to choose from
+2. Added a VRAM cleanup mechanism
+3. Improved the README description
 
 ## Apr 10 2023
 
-1. 初始化仓库, 提交Readme和Licence
-2. 提交基础关键代码: app.py和chatglm_llm.py
-3. 支持ChatGLM-6B的LLM和GanymedeNil/text2vec-large-chinese的Embedding Model
+1. Initialized the repository, submitted the README and License
+2. Submitted the basic key code: app.py and chatglm_llm.py
+3. Supported the ChatGLM-6B LLM and the GanymedeNil/text2vec-large-chinese Embedding Model

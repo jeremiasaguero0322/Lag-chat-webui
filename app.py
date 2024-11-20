@@ -120,21 +120,21 @@ class KnowledgeBasedChatLLM:
         self.history_len = history_len
         self.top_k = top_k
         if web_content:
-            prompt_template = f"""基于以下已知信息，简洁和专业的来回答用户的问题。
-                                如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"，不允许在答案中添加编造成分，答案请使用中文。
-                                已知网络检索内容：{web_content}""" + """
-                                已知内容:
+            prompt_template = f"""Based on the following known information, answer the user's question concisely and professionally.
+                                If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
+                                Known web search content: {web_content}""" + """
+                                Known content:
                                 {context}
-                                问题:
+                                Question:
                                 {question}"""
         else:
-            prompt_template = """基于以下已知信息，请简洁并专业地回答用户的问题。
-                如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"。不允许在答案中添加编造成分。另外，答案请使用中文。
+            prompt_template = """Based on the following known information, answer the user's question concisely and professionally.
+                If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
 
-                已知内容:
+                Known content:
                 {context}
 
-                问题:
+                Question:
                 {question}"""
         prompt = PromptTemplate(template=prompt_template,
                                 input_variables=["context", "question"])
@@ -185,14 +185,14 @@ knowladge_based_chat_llm = KnowledgeBasedChatLLM()
 
 def init_model():
     try:
-        print("开始加载模型配置")
+        print("Starting to load model configuration")
         knowladge_based_chat_llm.init_model_config()
-        print("模型配置加载成功")
-        knowladge_based_chat_llm.llm._call("你好")
-        return """初始模型已成功加载，可以开始对话"""
+        print("Model configuration loaded successfully")
+        knowladge_based_chat_llm.llm._call("Hello")
+        return """The initial model has been loaded successfully. You can start chatting."""
     except Exception as e:
-        print(f"加载模型出错: {e}")  # 打印详细的异常信息
-        return """模型未成功加载，请重新选择模型后点击"重新加载模型"按钮"""
+        print(f"Error loading model: {e}")  # Print detailed exception information
+        return """The model failed to load. Please reselect a model and click the "Reload Model" button."""
 
 
 def clear_session():
@@ -204,10 +204,10 @@ def reinit_model(large_language_model, embedding_model, history):
         knowladge_based_chat_llm.init_model_config(
             large_language_model=large_language_model,
             embedding_model=embedding_model)
-        model_status = """模型已成功重新加载，可以开始对话"""
+        model_status = """The model has been reloaded successfully. You can start chatting."""
     except Exception as e:
 
-        model_status = """模型未成功重新加载，请点击重新加载模型"""
+        model_status = """The model failed to reload. Please click Reload Model."""
     return history + [[None, model_status]]
 
 
@@ -254,15 +254,15 @@ if __name__ == "__main__":
 
         gr.Markdown("""<h1><center>LangChain-ChatLLM-Webui</center></h1>
         <center><font size=3>
-        本项目基于LangChain和大型语言模型系列模型, 提供基于本地知识的自动问答应用. <br>
-        目前项目提供基于<a href='https://github.com/THUDM/ChatGLM-6B' target="_blank">ChatGLM-6B </a>的LLM和包括GanymedeNil/text2vec-large-chinese、nghuyong/ernie-3.0-base-zh、nghuyong/ernie-3.0-nano-zh在内的多个Embedding模型, 支持上传 txt、docx、md、pdf等文本格式文件. <br>
-        后续将提供更加多样化的LLM、Embedding和参数选项供用户尝试, 欢迎关注<a href='https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui' target="_blank">Github地址</a>.
+        This project is based on LangChain and a series of large language models, providing an automatic question-answering application powered by local knowledge. <br>
+        The project currently provides an LLM based on <a href='https://github.com/THUDM/ChatGLM-6B' target="_blank">ChatGLM-6B </a> and multiple Embedding models including GanymedeNil/text2vec-large-chinese, nghuyong/ernie-3.0-base-zh, and nghuyong/ernie-3.0-nano-zh. It supports uploading text files in formats such as txt, docx, md, and pdf. <br>
+        More diverse LLMs, Embeddings, and parameter options will be provided for users to try in the future. Follow the <a href='https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui' target="_blank">GitHub repository</a>.
         </center></font>
         """)
         model_status = gr.State(model_status)
         with gr.Row():
             with gr.Column(scale=1):
-                model_choose = gr.Accordion("模型选择")
+                model_choose = gr.Accordion("Model Selection")
                 with model_choose:
                     large_language_model = gr.Dropdown(
                         llm_model_list,
@@ -273,8 +273,8 @@ if __name__ == "__main__":
                         embedding_model_dict.keys()),
                                                   label="Embedding model",
                                                   value=init_embedding_model)
-                    load_model_button = gr.Button("重新加载模型")
-                model_argument = gr.Accordion("模型参数配置")
+                    load_model_button = gr.Button("Reload Model")
+                model_argument = gr.Accordion("Model Parameter Configuration")
                 with model_argument:
 
                     top_k = gr.Slider(1,
@@ -304,10 +304,10 @@ if __name__ == "__main__":
                                       label="top_p",
                                       interactive=True)
 
-                file = gr.File(label='请上传知识库文件',
+                file = gr.File(label='Please upload a knowledge base file',
                                file_types=['.txt', '.md', '.docx', '.pdf'])
 
-                init_vs = gr.Button("知识库文件向量化")
+                init_vs = gr.Button("Vectorize Knowledge Base File")
 
                 use_web = gr.Radio(["True", "False"],
                                    label="Web Search",
@@ -316,12 +316,12 @@ if __name__ == "__main__":
             with gr.Column(scale=4):
                 chatbot = gr.Chatbot([[None, model_status.value]],
                                      label='ChatLLM').style(height=750)
-                message = gr.Textbox(label='请输入问题')
+                message = gr.Textbox(label='Please enter your question')
                 state = gr.State()
 
                 with gr.Row():
-                    clear_history = gr.Button("🧹 清除历史对话")
-                    send = gr.Button("🚀 发送")
+                    clear_history = gr.Button("🧹 Clear Chat History")
+                    send = gr.Button("🚀 Send")
 
             load_model_button.click(
                 reinit_model,
@@ -353,9 +353,9 @@ if __name__ == "__main__":
                                temperature, top_p, state
                            ],
                            outputs=[message, chatbot, state])
-        gr.Markdown("""提醒：<br>
-        1. 使用时请先上传自己的知识文件，并且文件中不含某些特殊字符，否则将返回error. <br>
-        2. 有任何使用问题，请通过[Github Issue区](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues)进行反馈. <br>
+        gr.Markdown("""Reminder:<br>
+        1. Before using, please upload your own knowledge file, and make sure the file does not contain certain special characters, otherwise an error will be returned. <br>
+        2. If you have any usage questions, please provide feedback via the [GitHub Issues](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues). <br>
         """)
     # threads to consume the request
     demo.queue(concurrency_count=3) \

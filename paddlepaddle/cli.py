@@ -42,13 +42,13 @@ def get_knowledge_based_answer(query,
                                VECTOR_SEARCH_TOP_K,
                                chat_history=[]):
 
-    prompt_template = """基于以下已知信息，请简洁并专业地回答用户的问题。
-        如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"。不允许在答案中添加编造成分。另外，答案请使用中文。
+    prompt_template = """Based on the following known information, answer the user's question concisely and professionally.
+        If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
 
-        已知内容:
+        Known content:
         {context}
 
-        问题:
+        Question:
         {question}"""
     prompt = PromptTemplate(template=prompt_template,
                             input_variables=["context", "question"])
@@ -102,18 +102,18 @@ if __name__ == "__main__":
         'rocketqa-zh-dureader', '/home/aistudio/docs/README-ChatGLM.md')
 
 # for i, (old_query, response) in enumerate(history):
-#                 prompt += "[Round {}]\n问：{}\n答：{}\n".format(i, old_query, response)
-#             prompt += "[Round {}]\n问：{}\n答：".format(len(history), query)
+#                 prompt += "[Round {}]\nQ: {}\nA: {}\n".format(i, old_query, response)
+#             prompt += "[Round {}]\nQ: {}\nA: ".format(len(history), query)
 
     while True:
-        query = input('提问: ')
+        query = input('Question: ')
         resp = get_knowledge_based_answer(query=query,
                                           large_language_model='ChatGLM-6B',
                                           vector_store=vector_store,
                                           VECTOR_SEARCH_TOP_K=10,
                                           chat_history=[])
 
-        print("回答: " + resp)
+        print("Answer: " + resp)
 
     
 

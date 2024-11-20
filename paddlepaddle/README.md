@@ -1,5 +1,5 @@
 # LangChain-ChatGLM-Paddle
 
-LangChain-ChatGLM的Paddle版本依赖 `PaddlePaddle` 和 `PaddleNLP` 的develop版本
+The Paddle version of LangChain-ChatGLM depends on the develop versions of `PaddlePaddle` and `PaddleNLP`.
 
-在AIStudio上可以一键运行:[链接](https://aistudio.baidu.com/aistudio/projectdetail/6195067)
+You can run it with one click on AIStudio: [link](https://aistudio.baidu.com/aistudio/projectdetail/6195067)

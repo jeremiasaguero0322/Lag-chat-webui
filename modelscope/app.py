@@ -78,21 +78,21 @@ def get_knowledge_based_answer(
     top_p=0.9,
 ):
     if web_content:
-        prompt_template = f"""基于以下已知信息，简洁和专业的来回答用户的问题。
-                            如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"，不允许在答案中添加编造成分，答案请使用中文。
-                            已知网络检索内容：{web_content}""" + """
-                            已知内容:
+        prompt_template = f"""Based on the following known information, answer the user's question concisely and professionally.
+                            If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
+                            Known web search content: {web_content}""" + """
+                            Known content:
                             {context}
-                            问题:
+                            Question:
                             {question}"""
     else:
-        prompt_template = """基于以下已知信息，请简洁并专业地回答用户的问题。
-            如果无法从中得到答案，请说 "根据已知信息无法回答该问题" 或 "没有提供足够的相关信息"。不允许在答案中添加编造成分。另外，答案请使用中文。
+        prompt_template = """Based on the following known information, answer the user's question concisely and professionally.
+            If you cannot find the answer from it, please say "The question cannot be answered based on the known information" or "Not enough relevant information was provided". Do not add fabricated content to the answer.
 
-            已知内容:
+            Known content:
             {context}
 
-            问题:
+            Question:
             {question}"""
     prompt = PromptTemplate(template=prompt_template,
                             input_variables=["context", "question"])
@@ -163,14 +163,14 @@ if __name__ == "__main__":
     with block as demo:
         gr.Markdown("""<h1><center>LangChain-ChatLLM-Webui</center></h1>
         <center><font size=3>
-        本项目基于LangChain和大型语言模型系列模型, 提供基于本地知识的自动问答应用. <br>
-        目前项目提供基于<a href='https://github.com/THUDM/ChatGLM-6B' target="_blank">ChatGLM-6B </a>的LLM和包括nlp_corom_sentence-embedding系列的多个Embedding模型, 支持上传 txt、docx、md 等文本格式文件. <br>
-        后续将提供更加多样化的LLM、Embedding和参数选项供用户尝试, 欢迎关注<a href='https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui' target="_blank">Github地址</a>.
+        This project is based on LangChain and a series of large language models, providing an automatic question-answering application powered by local knowledge. <br>
+        The project currently provides an LLM based on <a href='https://github.com/THUDM/ChatGLM-6B' target="_blank">ChatGLM-6B </a> and multiple Embedding models including the nlp_corom_sentence-embedding series. It supports uploading text files in formats such as txt, docx, and md. <br>
+        More diverse LLMs, Embeddings, and parameter options will be provided for users to try in the future. Follow the <a href='https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui' target="_blank">GitHub repository</a>.
         </center></font>
         """)
         with gr.Row():
             with gr.Column(scale=1):
-                model_choose = gr.Accordion("模型选择")
+                model_choose = gr.Accordion("Model Selection")
                 with model_choose:
                     large_language_model = gr.Dropdown(
                         ["ChatGLM-6B", "ChatGLM-6B-int4", 'ChatGLM-6B-int8'],
@@ -182,12 +182,12 @@ if __name__ == "__main__":
                         label="Embedding model",
                         value="corom-tiny")
 
-                file = gr.File(label='请上传知识库文件',
+                file = gr.File(label='Please upload a knowledge base file',
                                file_types=['.txt', '.md', '.docx'])
                 use_web = gr.Radio(["True", "False"],
                                    label="Web Search",
                                    value="False")
-                model_argument = gr.Accordion("模型参数配置")
+                model_argument = gr.Accordion("Model Parameter Configuration")
 
                 with model_argument:
 
@@ -221,12 +221,12 @@ if __name__ == "__main__":
 
             with gr.Column(scale=4):
                 chatbot = gr.Chatbot(label='ChatLLM').style(height=400)
-                message = gr.Textbox(label='请输入问题')
+                message = gr.Textbox(label='Please enter your question')
                 state = gr.State()
 
                 with gr.Row():
-                    clear_history = gr.Button("🧹 清除历史对话")
-                    send = gr.Button("🚀 发送")
+                    clear_history = gr.Button("🧹 Clear Chat History")
+                    send = gr.Button("🚀 Send")
 
                     send.click(predict,
                                inputs=[
@@ -249,10 +249,10 @@ if __name__ == "__main__":
                                        temperature, top_p, use_web, state
                                    ],
                                    outputs=[message, chatbot, state])
-        gr.Markdown("""提醒：<br>
-        1. 更改LLM模型前请先刷新页面，否则将返回error（后续将完善此部分）. <br>
-        2. 使用时请先上传自己的知识文件，并且文件中不含某些特殊字符，否则将返回error. <br>
-        3. 请勿上传或输入敏感内容，否则输出内容将被平台拦截返回error.<br>
-        4. 有任何使用问题，请通过[问题交流区](https://modelscope.cn/studios/thomas/ChatYuan-test/comment)或[Github Issue区](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues)进行反馈. <br>
+        gr.Markdown("""Reminder:<br>
+        1. Before changing the LLM model, please refresh the page first, otherwise an error will be returned (this part will be improved later). <br>
+        2. Before using, please upload your own knowledge file, and make sure the file does not contain certain special characters, otherwise an error will be returned. <br>
+        3. Please do not upload or enter sensitive content, otherwise the output will be intercepted by the platform and an error will be returned.<br>
+        4. If you have any usage questions, please provide feedback via the [GitHub Issues](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues). <br>
         """)
     demo.queue().launch(share=False)

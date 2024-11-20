@@ -17,41 +17,41 @@
 </div>
 
 <p align="center">  
-   <a href="https://www.bilibili.com/video/BV1So4y1L7Hb/?share_source=copy_web&vd_source=8162f92b2a1a94035ca9e4e0f6e1860a"><strong>视频链接</strong></a> | <a href="https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM"><strong>在线体验</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/deploy.md"><strong>部署文档</strong></a>| <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/update_history.md"><strong>更新日志</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/faq.md"><strong>常见问题</strong></a> 
+   <a href="https://www.bilibili.com/video/BV1So4y1L7Hb/?share_source=copy_web&vd_source=8162f92b2a1a94035ca9e4e0f6e1860a"><strong>Video</strong></a> | <a href="https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM"><strong>Online Demo</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/deploy.md"><strong>Deployment Guide</strong></a>| <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/update_history.md"><strong>Changelog</strong></a> | <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/blob/master/docs/faq.md"><strong>FAQ</strong></a> 
 
 </p>
 
-## 🔥 项目体验
+## 🔥 Project Demo
 
-本项目提供基于[HuggingFace社区](https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM)、[OpenXLab](https://openxlab.org.cn/apps/detail/thomas-yanxin/LangChain-ChatLLM)、[ModelScope魔搭社区](https://modelscope.cn/studios/AI-ModelScope/LangChain-ChatLLM/summary)、[飞桨AIStudio社区](https://aistudio.baidu.com/aistudio/projectdetail/6195067)的在线体验, 欢迎尝试和反馈!  
+This project provides online demos hosted on the [HuggingFace community](https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM), [OpenXLab](https://openxlab.org.cn/apps/detail/thomas-yanxin/LangChain-ChatLLM), [ModelScope community](https://modelscope.cn/studios/AI-ModelScope/LangChain-ChatLLM/summary), and the [PaddlePaddle AIStudio community](https://aistudio.baidu.com/aistudio/projectdetail/6195067). Try them out and share your feedback!  
 
-## 👏 项目介绍
+## 👏 Project Introduction
 
-受[langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM)启发, 利用LangChain和ChatGLM-6B系列模型制作的Webui, 提供基于本地知识的大模型应用.
+Inspired by [langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM), this is a Webui built with LangChain and the ChatGLM-6B series of models, providing a large-model application powered by local knowledge.
 
-目前支持上传 txt、docx、md、pdf等文本格式文件, 提供包括ChatGLM-6B系列、Belle系列等模型文件以及[GanymedeNil/text2vec-large-chinese](https://huggingface.co/GanymedeNil/text2vec-large-chinese)、[nghuyong/ernie-3.0-base-zh](https://huggingface.co/nghuyong/ernie-3.0-base-zh)、[nghuyong/ernie-3.0-nano-zh](https://huggingface.co/nghuyong/ernie-3.0-nano-zh)等Embedding模型.
+It currently supports uploading text files in formats such as txt, docx, md, and pdf, and provides model files including the ChatGLM-6B series and the Belle series, as well as Embedding models such as [GanymedeNil/text2vec-large-chinese](https://huggingface.co/GanymedeNil/text2vec-large-chinese), [nghuyong/ernie-3.0-base-zh](https://huggingface.co/nghuyong/ernie-3.0-base-zh), and [nghuyong/ernie-3.0-nano-zh](https://huggingface.co/nghuyong/ernie-3.0-nano-zh).
 
-<details><summary><b>HuggingFace效果</b></summary>
+<details><summary><b>HuggingFace Demo</b></summary>
 
 ![](./img/demo_hf.jpg)
 
 </details>
-<details><summary><b>ModelScope效果</b></summary>
+<details><summary><b>ModelScope Demo</b></summary>
 
 ![](./img/demo_ms.jpg)
 
 </details>
 
-## 🚀 使用方式
+## 🚀 Usage
 
-提供ModelScope版本和HuggingFace版本.  
-**需要Python>=3.8.1**  
+Both a ModelScope version and a HuggingFace version are provided.  
+**Requires Python>=3.8.1**  
 
-详细部署教程可参考: [部署文档](./docs/deploy.md) | [视频教程](https://www.bilibili.com/video/BV1No4y1b7eu/)
+For a detailed deployment tutorial, see: [Deployment Guide](./docs/deploy.md) | [Video Tutorial](https://www.bilibili.com/video/BV1No4y1b7eu/)
 
-### 支持模型
+### Supported Models
 
-若存在网络问题可在[此找到本项目涉及的所有模型](https://openi.pcl.ac.cn/Learning-Develop-Union/LangChain-ChatGLM-Webui/datasets):   
+If you encounter network issues, you can [find all the models used in this project here](https://openi.pcl.ac.cn/Learning-Develop-Union/LangChain-ChatGLM-Webui/datasets):   
 | large language model | Embedding model |
 | :----: | :----: |
 | ChatGLM-6B | text2vec-large-chinese |
@@ -66,18 +66,18 @@
 | internlm-chat-7b-v1_1 | | 
 | internlm-chat-7b | | 
 
-## 💪 更新日志
+## 💪 Changelog
 
-详情请见: [更新日志](./docs/update_history.md)
+For details, see: [Changelog](./docs/update_history.md)
 
-项目处于初期阶段, 有很多可以做的地方和优化的空间, 欢迎感兴趣的社区大佬们一起加入!
+The project is in its early stages, with plenty of room for new features and optimization. Interested community members are welcome to join in!
 
-## ❤️ 引用
+## ❤️ Citation
 
-1. [ChatGLM-6B](https://github.com/THUDM/ChatGLM-6B): ChatGLM-6B: 开源双语对话语言模型
+1. [ChatGLM-6B](https://github.com/THUDM/ChatGLM-6B): ChatGLM-6B: An Open Bilingual Dialogue Language Model
 2. [LangChain](https://github.com/hwchase17/langchain): Building applications with LLMs through composability
-3. [langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM): 基于本地知识的 ChatGLM 应用实现
-<details><summary><b>ChatGLM论文引用</b></summary>
+3. [langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM): A ChatGLM application implementation based on local knowledge
+<details><summary><b>ChatGLM Paper Citation</b></summary>
 
 ```
 @inproceedings{
@@ -101,7 +101,7 @@
 ```
 
 </details>
-<details><summary><b>BELLE论文引用</b></summary>
+<details><summary><b>BELLE Paper Citation</b></summary>
 
 ```
 @misc{BELLE,
@@ -122,13 +122,13 @@
 
 </details>
 
-## 🙇‍ ‍感谢
+## 🙇‍ ‍Acknowledgements
 
-1. [langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM)提供的基础框架
-2. [魔搭ModelScope](https://modelscope.cn/home)提供展示空间
-3. [OpenI启智社区](https://openi.pcl.ac.cn/)提供调试算力
-4. [langchain-serve](https://github.com/jina-ai/langchain-serve)提供十分简易的Serving方式
-5. 除此以外, 感谢来自社区的同学们对本项目的关注和支持!
+1. [langchain-ChatGLM](https://github.com/imClumsyPanda/langchain-ChatGLM) for providing the base framework
+2. [ModelScope](https://modelscope.cn/home) for providing the showcase space
+3. [OpenI](https://openi.pcl.ac.cn/) for providing debugging compute
+4. [langchain-serve](https://github.com/jina-ai/langchain-serve) for providing a very simple serving method
+5. In addition, thanks to everyone in the community for their attention and support for this project!
 <a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=thomas-yanxin/LangChain-ChatGLM-Webui" />
 </a>
@@ -136,7 +136,3 @@
 ## 🌟 Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=thomas-yanxin/LangChain-ChatGLM-Webui&type=Date)](https://star-history.com/#thomas-yanxin/LangChain-ChatGLM-Webui&Date)
-
-## 😊 加群沟通
-
-<div> <img src="./img/wechat_group.jpg" width = 50%/> </div>
