@@ -1,5 +1,3 @@
-<img src='./img/bg.jpg'>
-
 # LangChain-ChatGLM-Webui
 
 A Webui built with LangChain and the ChatGLM-6B series of models, providing a large-model question-answering application powered by a local knowledge base.
@@ -47,19 +45,19 @@ python3 app.py
 
 ## 🧩 Supported Models
 
-| Large Language Model | Embedding Model |
-| :----: | :----: |
-| ChatGLM-6B | text2vec-large-chinese |
-| ChatGLM-6B-int8 | ernie-3.0-base-zh |
-| ChatGLM-6B-int4 | ernie-3.0-nano-zh |
-| ChatGLM-6B-int4-qe | ernie-3.0-xbase-zh |
-| Vicuna-7b-1.1 | simbert-base-chinese |
-| Vicuna-13b-1.1 | paraphrase-multilingual-MiniLM-L12-v2 |
-| BELLE-LLaMA-7B-2M | |
-| BELLE-LLaMA-13B-2M | |
-| internlm-chat-7b-8k | |
-| internlm-chat-7b-v1_1 | |
-| internlm-chat-7b | |
+| Large Language Model  |            Embedding Model            |
+| :-------------------: | :-----------------------------------: |
+|      ChatGLM-6B       |        text2vec-large-chinese         |
+|    ChatGLM-6B-int8    |           ernie-3.0-base-zh           |
+|    ChatGLM-6B-int4    |           ernie-3.0-nano-zh           |
+|  ChatGLM-6B-int4-qe   |          ernie-3.0-xbase-zh           |
+|     Vicuna-7b-1.1     |         simbert-base-chinese          |
+|    Vicuna-13b-1.1     | paraphrase-multilingual-MiniLM-L12-v2 |
+|   BELLE-LLaMA-7B-2M   |                                       |
+|  BELLE-LLaMA-13B-2M   |                                       |
+|  internlm-chat-7b-8k  |                                       |
+| internlm-chat-7b-v1_1 |                                       |
+|   internlm-chat-7b    |                                       |
 
 ## 💪 Changelog
 
