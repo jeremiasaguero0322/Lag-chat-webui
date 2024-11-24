@@ -63,7 +63,7 @@ The above was contributed by [@online2311](https://github.com/online2311)
 
 1. Provided support for the `Vicuna` model
 2. The ModelScope version supports Web Search
-3. Added support for `ViT-B-32::laion2b-s34b-b79k` Embedding Inference provided by Jina.ai on the [HuggingFace](https://huggingface.co/spaces/thomas-yanxin/LangChain-ChatLLM) and [ModelScope](https://www.modelscope.cn/studios/AI-ModelScope/LangChain-ChatLLM/summary) apps
+3. Added support for `ViT-B-32::laion2b-s34b-b79k` Embedding Inference provided by Jina.ai on the HuggingFace and ModelScope apps
 
 ## Apr 20 2023
 

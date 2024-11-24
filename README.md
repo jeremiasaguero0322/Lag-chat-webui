@@ -39,6 +39,8 @@ For detailed instructions, see the [Deployment Guide](./docs/deploy.md).
 Quick start (HuggingFace version):
 
 ```bash
+git clone https://github.com/jeremiasaguero0322/Lag-chat-webui.git
+cd Lag-chat-webui
 pip install -r requirements.txt
 python3 app.py
 ```

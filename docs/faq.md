@@ -29,7 +29,7 @@ embedding_model_dict = {
 
 ```
 
-For the specific paths, refer to [issue 36](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues/36) and [issue 37](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues/37)
+For the specific paths, refer to [issue 36](https://github.com/jeremiasaguero0322/Lag-chat-webui/issues/36) and [issue 37](https://github.com/jeremiasaguero0322/Lag-chat-webui/issues/37)
 
 ### Out-of-VRAM Issues
 

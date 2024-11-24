@@ -6,8 +6,8 @@
 
 **This project requires Python>=3.8.1, with torch installed by default**
 
-1. Clone this project. You can run the following in your own terminal: `git clone https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui.git`. If you have network issues accessing GitHub, you can also run: `https://openi.pcl.ac.cn/Learning-Develop-Union/LangChain-ChatGLM-Webui.git`
-2. Enter the project directory: `cd LangChain-ChatGLM-Webui`
+1. Clone this project. You can run the following in your own terminal: `git clone https://github.com/jeremiasaguero0322/Lag-chat-webui.git`
+2. Enter the project directory: `cd Lag-chat-webui`
 3. Install the dependencies: `pip install -r requirements.txt`. Users in mainland China can set a mirror source (e.g. the Tsinghua mirror) to speed up the download.
 
 Note: If you want to install and test the ModelScope version, you need to additionally install the ModelScope package: `pip install modelscope==1.4.3 -f https://modelscope.oss-cn-beijing.aliyuncs.com/releases/repo.html `
@@ -28,8 +28,8 @@ Run the following command in the terminal: `python3 app.py`
 ## Running in the Docker Base Environment
 
 1. Run the image: `docker run -it --rm --runtime=nvidia --gpus all --network host registry.cn-beijing.aliyuncs.com/public-development-resources/langchain-chatglm-webui:Base bash`
-2. Clone the project: `git clone https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui.git`
-3. Enter the project directory: `cd LangChain-ChatGLM-Webui`
+2. Clone the project: `git clone https://github.com/jeremiasaguero0322/Lag-chat-webui.git`
+3. Enter the project directory: `cd Lag-chat-webui`
 4. Install the dependencies: `pip3 install -r requirements.txt`
 5. Run app.py: `python3 app.py`
 

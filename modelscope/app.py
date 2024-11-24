@@ -165,7 +165,7 @@ if __name__ == "__main__":
         <center><font size=3>
         This project is based on LangChain and a series of large language models, providing an automatic question-answering application powered by local knowledge. <br>
         The project currently provides an LLM based on <a href='https://github.com/THUDM/ChatGLM-6B' target="_blank">ChatGLM-6B </a> and multiple Embedding models including the nlp_corom_sentence-embedding series. It supports uploading text files in formats such as txt, docx, and md. <br>
-        More diverse LLMs, Embeddings, and parameter options will be provided for users to try in the future. Follow the <a href='https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui' target="_blank">GitHub repository</a>.
+        More diverse LLMs, Embeddings, and parameter options will be provided for users to try in the future. Follow the <a href='https://github.com/jeremiasaguero0322/Lag-chat-webui' target="_blank">GitHub repository</a>.
         </center></font>
         """)
         with gr.Row():
@@ -253,6 +253,6 @@ if __name__ == "__main__":
         1. Before changing the LLM model, please refresh the page first, otherwise an error will be returned (this part will be improved later). <br>
         2. Before using, please upload your own knowledge file, and make sure the file does not contain certain special characters, otherwise an error will be returned. <br>
         3. Please do not upload or enter sensitive content, otherwise the output will be intercepted by the platform and an error will be returned.<br>
-        4. If you have any usage questions, please provide feedback via the [GitHub Issues](https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui/issues). <br>
+        4. If you have any usage questions, please provide feedback via the [GitHub Issues](https://github.com/jeremiasaguero0322/Lag-chat-webui/issues). <br>
         """)
     demo.queue().launch(share=False)
